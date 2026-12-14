@@ -56,6 +56,8 @@ document.addEventListener('keydown', (e) => {
   }
 });
 document.addEventListener('click', (e) => {
-  if (nav?.hasAttribute('data-open') && !nav.contains(e.target as Node)) setOpen(false);
+  // El velo es parte de la barra: tocarlo (o tocar fuera) cierra el menú.
+  const t = e.target as Node;
+  if (nav?.hasAttribute('data-open') && (t === nav || !nav.contains(t))) setOpen(false);
 });
 window.matchMedia('(min-width: 900px)').addEventListener('change', () => setOpen(false));

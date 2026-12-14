@@ -1,27 +1,9 @@
-// Trabajos: entrada escalonada del mosaico y visor de fotos.
+// Trabajos: visor de fotos (la entrada escalonada está en reveal.ts).
 const section = document.querySelector<HTMLElement>('[data-works]');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
 if (section) {
-  initReveal(section);
   initViewer(section);
-}
-
-function initReveal(root: HTMLElement) {
-  const items = root.querySelectorAll<HTMLElement>('[data-reveal]');
-  if (reduceMotion.matches || !('IntersectionObserver' in window)) return;
-  root.classList.add('reveal-on');
-  const io = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((en) => {
-        if (!en.isIntersecting) return;
-        (en.target as HTMLElement).classList.add('is-in');
-        io.unobserve(en.target);
-      });
-    },
-    { rootMargin: '0px 0px -10% 0px' },
-  );
-  items.forEach((el) => io.observe(el));
 }
 
 function initViewer(root: HTMLElement) {

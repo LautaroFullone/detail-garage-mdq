@@ -48,6 +48,7 @@
 }
 
 html {
+	background-color: var(--color-bg); /* el navegador toma este negro al rebotar el scroll y para teñir sus barras */
 	font-synthesis: none; /* sin negrita ni cursiva falsas en tipografías de un solo peso */
 	scroll-behavior: smooth;
 	scroll-padding-top: var(--nav-h);
@@ -128,7 +129,7 @@ h3 {
 	display: flex;
 	align-items: center;
 	gap: 1rem;
-	padding-inline: var(--gutter);
+	padding-inline: max(var(--gutter), env(safe-area-inset-left, 0px)) max(var(--gutter), env(safe-area-inset-right, 0px));
 	border-bottom: 1px solid transparent;
 	transition:
 		background-color 0.3s var(--ease),
@@ -140,7 +141,9 @@ h3 {
 }
 .brand {
 	flex: none;
-	display: block;
+	display: flex;
+	align-items: center;
+	min-height: 2.75rem;
 }
 .brand img {
 	display: block;
@@ -170,24 +173,79 @@ h3 {
 .nav[data-open] .nav-ico-close {
 	display: block;
 }
-/* Celular: panel que baja desde la barra */
+/* Celular: panel que baja desde la barra, con el resto de la página atenuado detrás. */
 .nav-panel {
 	position: absolute;
 	top: var(--nav-h);
 	inset-inline: 0;
-	display: none;
+	display: flex;
 	flex-direction: column;
 	padding: 0.5rem var(--gutter) 1.5rem;
 	background: var(--color-bg);
 	border-bottom: 1px solid var(--color-line);
+	box-shadow: 0 1.75rem 3rem -0.75rem rgb(0 0 0 / 0.7);
+	visibility: hidden;
+	opacity: 0;
+	translate: 0 -0.5rem;
+	transition:
+		opacity 0.28s var(--ease),
+		translate 0.28s var(--ease),
+		visibility 0s 0.28s;
 }
 .nav[data-open] {
 	background-color: var(--color-bg);
 	border-bottom-color: var(--color-line);
 }
 .nav[data-open] .nav-panel {
-	display: flex;
+	visibility: visible;
+	opacity: 1;
+	translate: 0 0;
+	transition:
+		opacity 0.28s var(--ease),
+		translate 0.28s var(--ease),
+		visibility 0s;
 }
+/* Velo: oscurece y desenfoca el contenido, para que el foco quede en las opciones. */
+.nav::before {
+	content: '';
+	position: fixed;
+	inset: var(--nav-h) 0 0 0;
+	z-index: -1;
+	background: color-mix(in srgb, var(--color-bg) 74%, transparent);
+	-webkit-backdrop-filter: blur(6px);
+	backdrop-filter: blur(6px);
+	opacity: 0;
+	visibility: hidden;
+	transition:
+		opacity 0.28s var(--ease),
+		visibility 0s 0.28s;
+}
+.nav[data-open]::before {
+	opacity: 1;
+	visibility: visible;
+	transition:
+		opacity 0.28s var(--ease),
+		visibility 0s;
+}
+/* Con el menú abierto la página de atrás no se desplaza. */
+html:has(.nav[data-open]) {
+	overflow: hidden;
+}
+.nav-panel li {
+	opacity: 0;
+	translate: 0 0.5rem;
+	transition:
+		opacity 0.3s var(--ease),
+		translate 0.3s var(--ease);
+}
+.nav[data-open] .nav-panel li {
+	opacity: 1;
+	translate: 0 0;
+}
+.nav[data-open] .nav-panel li:nth-child(1) { transition-delay: 60ms; }
+.nav[data-open] .nav-panel li:nth-child(2) { transition-delay: 100ms; }
+.nav[data-open] .nav-panel li:nth-child(3) { transition-delay: 140ms; }
+.nav[data-open] .nav-panel li:nth-child(4) { transition-delay: 180ms; }
 .nav ul {
 	display: flex;
 	flex-direction: column;
@@ -233,8 +291,24 @@ h3 {
 	.nav-toggle {
 		display: none;
 	}
+	.nav::before {
+		display: none;
+	}
+	html:has(.nav[data-open]) {
+		overflow: visible;
+	}
+	.nav-panel li {
+		opacity: 1;
+		translate: none;
+		transition: none;
+	}
 	.nav-panel {
 		position: static;
+		visibility: visible;
+		opacity: 1;
+		translate: none;
+		box-shadow: none;
+		transition: none;
 		display: flex;
 		flex: 1;
 		min-width: 0;
@@ -427,14 +501,28 @@ h3 {
 	border-radius: 0;
 	transition:
 		background-color 0.2s var(--ease),
-		border-color 0.2s var(--ease);
+		border-color 0.2s var(--ease),
+		color 0.2s var(--ease),
+		translate 0.25s var(--ease),
+		box-shadow 0.25s var(--ease);
 }
 .btn:hover {
 	background: var(--color-blue-hover);
 	border-color: var(--color-accent);
+	translate: 0 -2px;
+	box-shadow: 0 0.75rem 1.5rem -0.75rem rgb(48 94 181 / 0.55);
 }
 .btn:active {
 	background: var(--color-blue-press);
+	translate: 0 0;
+	box-shadow: none;
+	transition-duration: 0.08s;
+}
+.btn svg {
+	transition: translate 0.25s var(--ease);
+}
+.btn:hover svg {
+	translate: 0 3px;
 }
 .btn.block {
 	display: flex;
@@ -452,6 +540,7 @@ h3 {
 .btn.ghost:hover {
 	background: var(--color-fg);
 	color: var(--color-bg);
+	box-shadow: none;
 }
 
 /* --- Secciones --- */
@@ -1011,7 +1100,6 @@ button.row:focus-visible {
 .w-tall {
 	grid-row: span 2;
 }
-/* Pieza ancha: solo en escritorio ocupa dos columnas; en celular queda como una chica. */
 .w-wide {
 	grid-column: span 2;
 }
@@ -1439,12 +1527,13 @@ html:has(.viewer[open]) {
 	position: fixed;
 	inset: auto 0 0 0;
 	z-index: 40;
-	height: var(--bar-h);
+	height: calc(var(--bar-h) + env(safe-area-inset-bottom, 0px));
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
 	gap: 1rem;
-	padding: 0 var(--gutter);
+	/* Con viewport-fit=cover la barra respeta el área del indicador de inicio del iPhone. */
+	padding: 0 var(--gutter) env(safe-area-inset-bottom, 0px);
 	background-color: var(--color-bg);
 	border-top: 1px solid var(--color-line);
 	transform: translateY(100%);
@@ -1508,6 +1597,12 @@ html:has(.viewer[open]) {
 .ix-link {
 	position: relative;
 	text-decoration: none;
+}
+/* Área táctil de 44px sin mover el texto */
+.ix-link::before {
+	content: '';
+	position: absolute;
+	inset: -0.75rem -0.25rem;
 }
 .ix-link::after {
 	content: '';
@@ -1953,4 +2048,37 @@ address.foot-data { font-style: normal; display: grid; align-content: start; gap
 .foot {
 	content-visibility: auto;
 	contain-intrinsic-size: auto 36rem;
+}
+
+/* --- Movimiento: una entrada de portada y el resto en reposo --- */
+@media (prefers-reduced-motion: no-preference) {
+	/* Portada: la foto se asienta despacio y el texto sube escalonado. */
+	.hero img {
+		animation: hero-settle 1.6s var(--ease) both;
+	}
+	.hero h1,
+	.hero-sub,
+	.hero .btn {
+		animation: rise 0.8s var(--ease) both;
+	}
+	.hero h1 {
+		animation-delay: 0.15s;
+	}
+	.hero-sub {
+		animation-delay: 0.3s;
+	}
+	.hero .btn {
+		animation-delay: 0.45s;
+	}
+	@keyframes hero-settle {
+		from {
+			scale: 1.05;
+		}
+	}
+	@keyframes rise {
+		from {
+			opacity: 0;
+			translate: 0 1.25rem;
+		}
+	}
 }

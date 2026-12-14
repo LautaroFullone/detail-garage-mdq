@@ -46,7 +46,7 @@ export const mapEmbedUrl = (
 }
 
 export const copy = {
-	title: 'Detail Garage — PPF, cerámico y detailing en Mar del Plata',
+	title: 'Detail Garage | PPF, cerámico y detailing en Mar del Plata',
 	description:
 		'Estudio de detailing en Mar del Plata: PPF, tratamientos cerámicos, detallado, mantenimiento y personalización. Elegí el servicio y tu vehículo, y consultanos por WhatsApp.',
 	hero: {
@@ -97,7 +97,7 @@ export const copy = {
 		},
 	},
 	gallery: {
-		title: 'Trabajos — Detail Garage',
+		title: 'Detail Garage | Trabajos',
 		description:
 			'Una selección de trabajos de Detail Garage en Mar del Plata: PPF, cerámico, detallado, mantenimiento y personalización. Filtrá por servicio.',
 		heading: 'Algunos de nuestros trabajos',
