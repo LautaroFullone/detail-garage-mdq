@@ -1,0 +1,28 @@
+---
+import { copy, messages, waLink } from '../data/business';
+import { cierre } from '../data/imagenes';
+
+const { image } = copy.close;
+const href = waLink(messages.general);
+---
+
+<section id="cierre" class="close" aria-labelledby="close-title">
+	<div class="close-media">
+		<img
+			src={cierre.img.src}
+			srcset={cierre.img.srcSet.attribute}
+			sizes="(min-width: 800px) 72vw, 100vw"
+			width={cierre.width}
+			height={cierre.height}
+			alt={image.alt}
+			loading="lazy"
+			decoding="async"
+		/>
+	</div>
+	<div class="close-inner">
+		<h2 id="close-title">{copy.close.title}</h2>
+		<a class="btn" href={href} target="_blank" rel="noopener">
+			{copy.close.cta}<span class="sr-only"> (se abre en una pestaña nueva)</span>
+		</a>
+	</div>
+</section>

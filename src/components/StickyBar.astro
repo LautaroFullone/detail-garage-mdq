@@ -1,0 +1,13 @@
+---
+import { copy, messages, waLink } from '../data/business';
+import { vehicles } from '../data/services';
+
+const href = waLink(messages.consulta(null, vehicles[0].label));
+---
+
+<div class="bar con-grano" data-bar>
+	<div class="bar-total" aria-hidden="true"><span>{copy.configurator.priceLabel}</span><span class="price" data-total>—</span></div>
+	<a class="btn" href={href} data-wa="config" target="_blank" rel="noopener">
+		{copy.configurator.send}<span class="sr-only"> (se abre en una pestaña nueva)</span>
+	</a>
+</div>

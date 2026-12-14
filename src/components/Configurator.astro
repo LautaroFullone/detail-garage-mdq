@@ -1,0 +1,98 @@
+---
+import VehicleBar from './VehicleBar.astro';
+import { copy, messages, waLink } from '../data/business';
+import { services, comboCeroKm, priceText, vehicles } from '../data/services';
+
+const t = copy.configurator;
+const startHref = waLink(messages.consulta(null, vehicles[0].label));
+// Precio por vehículo en data-*; vacío = "A cotizar".
+const priceData = (p: Record<string, number | null>) =>
+	Object.fromEntries(Object.entries(p).map(([k, v]) => [`data-${k}`, v ?? '']));
+---
+
+<section id="servicios" class="section" aria-labelledby="cfg-title">
+	<h2 id="cfg-title">{t.title}</h2>
+	<p class="lede">{t.intro}</p>
+</section>
+
+<VehicleBar id="cfg" context="servicios" />
+
+<div class="section cfg-grid">
+	<div class="cfg-list" role="radiogroup" aria-label={t.servicesLabel} data-service-group>
+		{services.map((s, i) => (
+			<button
+				type="button"
+				role="radio"
+				aria-checked="false"
+				tabindex={i === 0 ? 0 : -1}
+				class="row svc"
+				data-service={s.id}
+				data-name={s.name}
+			>
+				<span class="radio" aria-hidden="true">
+					<svg viewBox="0 0 20 20" width="14" height="14"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg>
+				</span>
+				<span class="row-name">{s.name}</span>
+				<span class="row-desc">
+					{s.description}
+					{s.note && <span class="row-note">{s.note}</span>}
+				</span>
+				<span class="price" data-price data-prefix="desde " {...priceData(s.price)}>{priceText(s.price.auto)}</span>
+			</button>
+		))}
+		<button
+			type="button"
+			role="radio"
+			aria-checked="false"
+			tabindex="-1"
+			class="row svc svc-combo"
+			data-service={comboCeroKm.id}
+			data-name={comboCeroKm.name}
+		>
+			<span class="radio" aria-hidden="true">
+				<svg viewBox="0 0 20 20" width="14" height="14"><path d="M4 10.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg>
+			</span>
+			<span class="row-name">{comboCeroKm.title} <span class="tag">{copy.combo.tag}</span></span>
+			<span class="row-desc">
+				{copy.combo.pitch}
+				<span class="row-note">{comboCeroKm.includes}</span>
+			</span>
+			<span class="price" data-price data-prefix="desde " {...priceData(comboCeroKm.price)}>{priceText(comboCeroKm.price.auto)}</span>
+		</button>
+	</div>
+
+	<aside class="summary" data-summary aria-labelledby="sum-title">
+		<h3 id="sum-title">{t.summaryTitle}</h3>
+		<dl class="sum-list">
+			<div>
+				<dt>{t.servicesLabel}</dt>
+				<dd data-summary-service data-empty>{t.noService}</dd>
+			</div>
+			<div>
+				<dt>{t.vehicleLabel}</dt>
+				<dd data-summary-vehicle>{vehicles[0].label}</dd>
+			</div>
+		</dl>
+		<label class="field">
+			<span class="field-label">{t.modelLabel}</span>
+			<input
+				type="text"
+				name="modelo"
+				autocomplete="off"
+				autocapitalize="words"
+				spellcheck="false"
+				maxlength="60"
+				placeholder={t.modelPlaceholder}
+				data-model
+			/>
+		</label>
+		<div class="sum-total">
+			<span>{t.priceLabel}</span>
+			<span class="price total" role="status" data-total>—</span>
+		</div>
+		<a class="btn block" href={startHref} data-wa="config" target="_blank" rel="noopener">
+			{t.send}<span class="sr-only"> (se abre en una pestaña nueva)</span>
+		</a>
+		<p class="sum-note">{t.note}</p>
+	</aside>
+</div>

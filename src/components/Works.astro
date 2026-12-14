@@ -1,0 +1,116 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Icon from './Icon.astro';
+import { fotos } from '../data/fotos';
+import { business, copy } from '../data/business';
+
+const t = copy.works;
+
+// Mosaico de la home: las fotos marcadas `home: true` en fotos.json, en este orden.
+// big = 2×2, tall = 1×2, sq = 1×1. `pos` encuadra la foto dentro de la celda.
+// Las tres de exterior (Ferrari, BYD, Mustang) van como piezas grandes; las ópticas, como detalle.
+const layout: Record<string, { size: 'big' | 'tall' | 'sq' | 'wide'; pos?: string }> = {
+	'ferrari_f430.webp': { size: 'big', pos: '42% 62%' },
+	'bmw_m2.webp': { size: 'tall', pos: '50% 62%' },
+	'bmw_m3.webp': { size: 'tall', pos: '50% 62%' },
+	'ford_bronco_bigbend.webp': { size: 'tall', pos: '50% 58%' },
+	'ranger_raptor.webp': { size: 'tall', pos: '30% 70%' },
+	'byd_u9.webp': { size: 'big', pos: '50% 52%' },
+	'mustang_mach1.webp': { size: 'big', pos: '58% 62%' },
+	'ford_falcon_futura.webp': { size: 'tall', pos: '40% 62%' },
+	'vw_gol_trend.webp': { size: 'sq', pos: '45% 45%' },
+	'vw_amarok_opticas.webp': { size: 'sq', pos: '70% 45%' },
+	'ram_dakota.webp': { size: 'wide', pos: '50% 62%' },
+	'yamaha_raptor.webp': { size: 'wide', pos: '50% 62%' },
+};
+const order = Object.keys(layout);
+const home = fotos
+	.filter((f) => f.home)
+	.sort((a, b) => order.indexOf(a.archivo) - order.indexOf(b.archivo));
+
+// Anchos generados al compilar (WebP). El navegador elige según `sizes`; nunca baja el original.
+const gridWidths = [360, 560, 800, 1120];
+const gridSizes = {
+	big: '(min-width: 800px) min(50vw, 36rem), 100vw',
+	tall: '(min-width: 800px) min(25vw, 18rem), 50vw',
+	sq: '(min-width: 800px) min(25vw, 18rem), 50vw',
+	wide: '(min-width: 800px) min(50vw, 36rem), 50vw',
+};
+
+// Versión grande para el visor, una por foto.
+const full = await Promise.all(
+	home.map((f) => getImage({ src: f.src, width: 1600, format: 'webp' }).then((r) => r.src)),
+);
+---
+
+<section id="trabajos" class="section works" aria-labelledby="works-title" data-works>
+	<h2 id="works-title">{t.title}</h2>
+
+	<ul class="w-grid" role="list">
+		{home.map((f, i) => {
+			const cell = layout[f.archivo] ?? { size: 'sq' };
+			return (
+				<li class={`w-cell w-${cell.size}`} data-reveal style={`--i: ${i}`}>
+					<figure>
+						<button
+							type="button"
+							class="w-open"
+							data-viewer-open={i}
+							data-full={full[i]}
+							data-post={f.post}
+							aria-label={`Ampliar foto: ${f.vehiculo}, ${f.servicioTag.toLowerCase()}`}
+						>
+							<Image
+								src={f.src}
+								alt={f.alt}
+								width={800}
+								widths={gridWidths}
+								sizes={gridSizes[cell.size]}
+								loading="lazy"
+								decoding="async"
+								style={cell.pos ? `object-position: ${cell.pos}` : undefined}
+							/>
+						</button>
+						<span class="w-tag">{f.servicioTag}</span>
+						<figcaption class="w-model">{f.vehiculo}</figcaption>
+					</figure>
+				</li>
+			);
+		})}
+	</ul>
+
+	<div class="w-more">
+		<a class="btn ghost" href="/trabajos">
+			{t.more}
+			<Icon name="arrowUpRight" class="icon icon-sm ix-flecha" strokeWidth={2} />
+		</a>
+	</div>
+
+	<dialog class="viewer" aria-label={t.viewer.label} data-viewer>
+		<div class="viewer-frame" data-viewer-frame>
+			<figure class="viewer-figure">
+				<img class="viewer-img" src={full[0]} alt={home[0].alt} width={home[0].ancho} height={home[0].alto} loading="lazy" decoding="async" data-viewer-img />
+				<figcaption class="viewer-cap">
+					<span class="w-tag" data-viewer-tag></span>
+					<span class="viewer-model" data-viewer-model></span>
+					<a class="viewer-post" href={home[0].post} target="_blank" rel="noopener" data-viewer-post>
+						<Icon name="instagram" class="icon icon-sm" />
+						{t.post}
+						<Icon name="arrowUpRight" class="icon icon-sm" />
+						<span class="sr-only">(se abre en una pestaña nueva)</span>
+					</a>
+					<span class="viewer-count" data-viewer-count></span>
+				</figcaption>
+			</figure>
+		</div>
+		<button type="button" class="viewer-btn viewer-close" data-viewer-close aria-label={t.viewer.close}>
+			<Icon name="close" class="icon" />
+		</button>
+		<button type="button" class="viewer-btn viewer-prev" data-viewer-step="-1" aria-label={t.viewer.prev}>
+			<Icon name="chevronLeft" class="icon" />
+		</button>
+		<button type="button" class="viewer-btn viewer-next" data-viewer-step="1" aria-label={t.viewer.next}>
+			<Icon name="chevronRight" class="icon" />
+		</button>
+	</dialog>
+</section>

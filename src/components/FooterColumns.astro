@@ -1,0 +1,37 @@
+---
+import { business, copy, messages, waLink } from '../data/business';
+import { services } from '../data/services';
+
+interface Props {
+	base?: string;
+}
+const { base = '' } = Astro.props;
+const waGeneral = waLink(messages.general);
+const link = 'ix-link inline-link';
+---
+
+<div class="foot-cols">
+	<nav aria-labelledby="pie-nav">
+		<h2 id="pie-nav">{copy.footer.siteTitle}</h2>
+		<ul>
+			{copy.nav.links.map((n) => (
+				<li><a href={`${base}${n.href}`} class={link}>{n.label}</a></li>
+			))}
+		</ul>
+	</nav>
+	<div>
+		<h2>{copy.footer.servicesTitle}</h2>
+		<ul>
+			{services.map((s) => (
+				<li><a href={`${base}#servicios`} class={link} data-pick-service={s.id}>{s.tag === 'PPF' ? 'PPF' : s.name}</a></li>
+			))}
+		</ul>
+	</div>
+	<div>
+		<h2>{copy.footer.contactTitle}</h2>
+		<ul>
+			<li><a href={waGeneral} target="_blank" rel="noopener" class={link}>WhatsApp<span class="sr-only"> (se abre en una pestaña nueva)</span></a></li>
+			<li><a href={business.instagram.url} target="_blank" rel="noopener" class={link}>Instagram<span class="sr-only"> (se abre en una pestaña nueva)</span></a></li>
+		</ul>
+	</div>
+</div>

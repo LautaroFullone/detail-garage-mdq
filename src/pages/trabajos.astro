@@ -1,0 +1,111 @@
+---
+import { Image, getImage } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Icon from '../components/Icon.astro';
+import { fotos } from '../data/fotos';
+import { services } from '../data/services';
+import { copy } from '../data/business';
+
+const t = copy.works;
+const g = copy.gallery;
+
+// Las 30 fotos, las de la home primero y después el resto, cada grupo en el orden de fotos.json.
+const lista = [...fotos.filter((f) => f.home), ...fotos.filter((f) => !f.home)];
+const counts = Object.fromEntries(services.map((s) => [s.id, lista.filter((f) => f.servicio === s.id).length]));
+
+const gridWidths = [320, 480, 640, 900];
+const gridSizes = '(min-width: 1100px) 22rem, (min-width: 800px) 30vw, 50vw';
+const full = await Promise.all(
+	lista.map((f) => getImage({ src: f.src, width: 1600, format: 'webp' }).then((r) => r.src)),
+);
+---
+
+<Base title={g.title} description={g.description}>
+	<Header base="/" />
+
+	<main>
+		<section class="section works gallery" aria-labelledby="gal-title" data-works data-gallery>
+			<h1 id="gal-title">{g.heading}</h1>
+
+			<div class="g-filter" role="group" aria-label={g.filterLabel}>
+				<button type="button" class="g-chip" data-filter="todos" aria-pressed="true">
+					{g.all} <span class="g-n">{lista.length}</span>
+				</button>
+				{services.map((s) => (
+					<button type="button" class="g-chip" data-filter={s.id} aria-pressed="false">
+						{s.tag} <span class="g-n">{counts[s.id]}</span>
+					</button>
+				))}
+			</div>
+			<p class="sr-only" role="status" data-gallery-status></p>
+
+			<ul class="t-grid" role="list">
+				{lista.map((f, i) => (
+					<li class="w-cell" data-servicio={f.servicio}>
+						<figure>
+							<button
+								type="button"
+								class="w-open"
+								data-viewer-open
+								data-full={full[i]}
+								data-post={f.post}
+								aria-label={`Ampliar foto: ${f.vehiculo}, ${f.servicioTag.toLowerCase()}`}
+							>
+								<Image
+									src={f.src}
+									alt={f.alt}
+									width={640}
+									widths={gridWidths}
+									sizes={gridSizes}
+									loading={i < 6 ? 'eager' : 'lazy'}
+									decoding="async"
+									style={f.ancho > f.alto ? 'object-position: 50% 60%' : undefined}
+								/>
+							</button>
+							<span class="w-tag">{f.servicioTag}</span>
+							<figcaption class="w-model">{f.vehiculo}</figcaption>
+						</figure>
+					</li>
+				))}
+			</ul>
+
+			<dialog class="viewer" aria-label={t.viewer.label} data-viewer>
+				<div class="viewer-frame" data-viewer-frame>
+					<figure class="viewer-figure">
+						<img class="viewer-img" src={full[0]} alt={lista[0].alt} width={lista[0].ancho} height={lista[0].alto} loading="lazy" decoding="async" data-viewer-img />
+						<figcaption class="viewer-cap">
+							<span class="w-tag" data-viewer-tag></span>
+							<span class="viewer-model" data-viewer-model></span>
+							<a class="viewer-post" href={lista[0].post} target="_blank" rel="noopener" data-viewer-post>
+								<Icon name="instagram" class="icon icon-sm" />
+								{t.post}
+								<Icon name="arrowUpRight" class="icon icon-sm" />
+								<span class="sr-only">(se abre en una pestaña nueva)</span>
+							</a>
+							<span class="viewer-count" data-viewer-count></span>
+						</figcaption>
+					</figure>
+				</div>
+				<button type="button" class="viewer-btn viewer-close" data-viewer-close aria-label={t.viewer.close}>
+					<Icon name="close" class="icon" />
+				</button>
+				<button type="button" class="viewer-btn viewer-prev" data-viewer-step="-1" aria-label={t.viewer.prev}>
+					<Icon name="chevronLeft" class="icon" />
+				</button>
+				<button type="button" class="viewer-btn viewer-next" data-viewer-step="1" aria-label={t.viewer.next}>
+					<Icon name="chevronRight" class="icon" />
+				</button>
+			</dialog>
+		</section>
+	</main>
+
+	<Footer base="/" />
+
+	<script>
+		import '../scripts/nav';
+		import '../scripts/works';
+		import '../scripts/gallery';
+	</script>
+</Base>

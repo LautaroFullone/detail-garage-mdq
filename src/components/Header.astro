@@ -1,0 +1,36 @@
+---
+import { Image } from 'astro:assets';
+import Icon from './Icon.astro';
+import logo from '../../assets/logo/logo-dg.webp';
+import { business, copy } from '../data/business';
+
+interface Props {
+	// En páginas internas los links apuntan a las secciones de la home.
+	base?: string;
+}
+const { base = '' } = Astro.props;
+---
+
+<header class="nav" data-nav>
+	<a class="brand" href={base ? `${base}#inicio` : '#inicio'} aria-label={`${business.name}, inicio`}>
+		<Image src={logo} alt="" width={160} height={99} loading="eager" />
+	</a>
+	<button type="button" class="nav-toggle" data-nav-toggle aria-expanded="false" aria-controls="nav-panel" aria-label="Abrir menú">
+		<Icon name="menu" class="icon nav-ico-open" />
+		<Icon name="close" class="icon nav-ico-close" />
+	</button>
+	<nav id="nav-panel" class="nav-panel" aria-label={copy.nav.label}>
+		<ul>
+			{copy.nav.links.map((l) => (
+				<li><a href={`${base}${l.href}`}>{l.label}</a></li>
+			))}
+		</ul>
+		<a class="nav-ig" href={business.instagram.url} rel="noopener">
+			<Icon name="instagram" class="icon icon-ig" />
+			{business.instagram.display}
+		</a>
+	</nav>
+	<a class="ig" href={business.instagram.url} rel="noopener" aria-label={`Instagram ${business.instagram.handle}`}>
+		<Icon name="instagram" class="icon icon-ig" />
+	</a>
+</header>
