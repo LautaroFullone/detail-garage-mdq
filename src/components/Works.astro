@@ -9,7 +9,7 @@ const t = copy.works;
 // Mosaico de la home: las fotos marcadas `home: true` en fotos.json, en este orden.
 // big = 2×2, tall = 1×2, sq = 1×1. `pos` encuadra la foto dentro de la celda.
 // Las tres de exterior (Ferrari, BYD, Mustang) van como piezas grandes; las ópticas, como detalle.
-const layout: Record<string, { size: 'big' | 'tall' | 'sq' | 'wide'; pos?: string }> = {
+const layout: Record<string, { size: 'big' | 'tall' | 'sq'; pos?: string }> = {
 	'ferrari_f430.webp': { size: 'big', pos: '42% 62%' },
 	'bmw_m2.webp': { size: 'tall', pos: '50% 62%' },
 	'bmw_m3.webp': { size: 'tall', pos: '50% 62%' },
@@ -20,8 +20,8 @@ const layout: Record<string, { size: 'big' | 'tall' | 'sq' | 'wide'; pos?: strin
 	'ford_falcon_futura.webp': { size: 'tall', pos: '40% 62%' },
 	'vw_gol_trend.webp': { size: 'sq', pos: '45% 45%' },
 	'vw_amarok_opticas.webp': { size: 'sq', pos: '70% 45%' },
-	'ram_dakota.webp': { size: 'wide', pos: '50% 62%' },
-	'yamaha_raptor.webp': { size: 'wide', pos: '50% 62%' },
+	'ram_dakota.webp': { size: 'sq', pos: '50% 62%' },
+	'yamaha_raptor.webp': { size: 'sq', pos: '50% 62%' },
 };
 const order = Object.keys(layout);
 const home = fotos
@@ -34,7 +34,6 @@ const gridSizes = {
 	big: '(min-width: 800px) min(50vw, 36rem), 100vw',
 	tall: '(min-width: 800px) min(25vw, 18rem), 50vw',
 	sq: '(min-width: 800px) min(25vw, 18rem), 50vw',
-	wide: '(min-width: 800px) min(50vw, 36rem), 50vw',
 };
 
 // Versión grande para el visor, una por foto.
@@ -77,6 +76,17 @@ const full = await Promise.all(
 				</li>
 			);
 		})}
+		<li class="w-cell w-wide w-ig" data-reveal style={`--i: ${home.length}`}>
+			<a href={business.instagram.url} target="_blank" rel="noopener">
+				<Icon name="instagram" class="icon w-ig-icon" />
+				<span class="w-ig-text">{t.instagram}</span>
+				<span class="w-ig-handle">
+					{business.instagram.handle}
+					<Icon name="arrowUpRight" class="icon icon-sm" />
+				</span>
+				<span class="sr-only">(se abre en una pestaña nueva)</span>
+			</a>
+		</li>
 	</ul>
 
 	<div class="w-more">

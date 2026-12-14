@@ -1,29 +1,17 @@
 ---
 import { copy, messages, waLink } from '../data/business';
-import { cierre, cierreNuevo } from '../data/imagenes';
+import { cierre } from '../data/imagenes';
 
 const { image } = copy.close;
 const href = waLink(messages.general);
 ---
 
-<section id="cierre" class="close" data-v="nuevo" data-close-ab aria-labelledby="close-title">
-	<div class="close-media" data-ver="nuevo">
-		<img
-			src={cierreNuevo.img.src}
-			srcset={cierreNuevo.img.srcSet.attribute}
-			sizes="100vw"
-			width={cierreNuevo.width}
-			height={cierreNuevo.height}
-			alt={image.alt}
-			loading="lazy"
-			decoding="async"
-		/>
-	</div>
-	<div class="close-media" data-ver="actual">
+<section id="cierre" class="close" aria-labelledby="close-title">
+	<div class="close-media">
 		<img
 			src={cierre.img.src}
 			srcset={cierre.img.srcSet.attribute}
-			sizes="(min-width: 800px) 72vw, 100vw"
+			sizes="(min-width: 800px) 80vw, 100vw"
 			width={cierre.width}
 			height={cierre.height}
 			alt={image.alt}
@@ -37,19 +25,4 @@ const href = waLink(messages.general);
 			{copy.close.cta}<span class="sr-only"> (se abre en una pestaña nueva)</span>
 		</a>
 	</div>
-	<!-- PROVISORIO: comparador de la foto del cierre. Se borra cuando se elija una. -->
-	<div class="close-ab" role="group" aria-label="Comparar foto del cierre">
-		<button type="button" data-ab="nuevo" aria-pressed="true">Nueva</button>
-		<button type="button" data-ab="actual" aria-pressed="false">Actual</button>
-	</div>
 </section>
-<script>
-	const sec = document.querySelector<HTMLElement>('[data-close-ab]');
-	const btns = sec?.querySelectorAll<HTMLButtonElement>('[data-ab]');
-	btns?.forEach((b) =>
-		b.addEventListener('click', () => {
-			sec!.dataset.v = b.dataset.ab;
-			btns.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-		}),
-	);
-</script>

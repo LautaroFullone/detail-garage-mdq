@@ -15,8 +15,7 @@ import StickyBar from '../components/StickyBar.astro';
 
 <Base title={copy.title} description={copy.description}>
 	<Fragment slot="head">
-		<link rel="preload" as="image" imagesrcset={hero.mobile.srcSet.attribute} imagesizes={hero.mobileSizes} media="(max-width: 799px)" />
-		<link rel="preload" as="image" imagesrcset={hero.desktop.srcSet.attribute} imagesizes={hero.desktopSizes} media="(min-width: 800px)" />
+		<link rel="preload" as="image" imagesrcset={hero.img.srcSet.attribute} imagesizes={hero.sizes} />
 	</Fragment>
 
 	<Header />

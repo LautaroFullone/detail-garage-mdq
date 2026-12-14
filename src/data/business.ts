@@ -55,7 +55,7 @@ export const copy = {
 			'Cada vehículo es algo distinto. Elegí lo que necesita el tuyo y reservá un turno con nosotros.',
 		cta: 'Armá tu turno',
 		image: {
-			alt: 'Parte trasera de un BMW M240i negro mojado, con las ópticas traseras encendidas, en un garage oscuro.',
+			alt: 'Dodge Challenger negro visto de frente, con los faros encendidos, en el estudio de Detail Garage.',
 		},
 	},
 	booking: {
@@ -88,6 +88,7 @@ export const copy = {
 		title: 'Tu vehículo merece brillar así',
 		more: 'Ver más trabajos',
 		post: 'Ver publicación en Instagram',
+		instagram: 'Más trabajos en Instagram',
 		viewer: {
 			label: 'Visor de fotos',
 			close: 'Cerrar',
@@ -107,7 +108,7 @@ export const copy = {
 		title: 'Tu turno a un mensaje de distancia',
 		cta: 'Escribinos',
 		image: {
-			alt: 'Dodge Challenger R/T negro visto de frente, con los faros encendidos, en el estudio de Detail Garage.',
+			alt: 'BYD Yangwang U9 rojo visto de frente, con las puertas verticales abiertas y la patente DG, en un garage oscuro.',
 		},
 	},
 	nav: {

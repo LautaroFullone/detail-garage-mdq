@@ -5,21 +5,15 @@ import { hero } from '../data/imagenes';
 
 <section id="inicio" class="hero" aria-labelledby="hero-title">
 	<picture>
-		<source
-			media="(min-width: 800px)"
-			srcset={hero.desktop.srcSet.attribute}
-			sizes={hero.desktopSizes}
-			width="3072"
-			height="2048"
-		/>
 		<img
-			src={hero.mobile.src}
-			srcset={hero.mobile.srcSet.attribute}
-			sizes={hero.mobileSizes}
-			width="2048"
-			height="3072"
+			src={hero.img.src}
+			srcset={hero.img.srcSet.attribute}
+			sizes={hero.sizes}
+			width={hero.width}
+			height={hero.height}
 			alt={copy.hero.image.alt}
 			fetchpriority="high"
+			decoding="async"
 		/>
 	</picture>
 	<div class="hero-copy">
