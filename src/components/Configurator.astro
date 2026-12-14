@@ -55,7 +55,6 @@ const priceData = (p: Record<string, number | null>) =>
 			<span class="row-name">{comboCeroKm.title} <span class="tag">{copy.combo.tag}</span></span>
 			<span class="row-desc">
 				{copy.combo.pitch}
-				<span class="row-note">{comboCeroKm.includes}</span>
 			</span>
 			<span class="price" data-price data-prefix="desde " {...priceData(comboCeroKm.price)}>{priceText(comboCeroKm.price.auto)}</span>
 		</button>

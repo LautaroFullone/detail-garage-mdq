@@ -68,8 +68,7 @@ export const copy = {
 	},
 	configurator: {
 		title: 'Elegí tu servicio',
-		intro:
-			'Los precios son de referencia. El valor final depende del vehículo y de su estado, y te lo confirmamos por WhatsApp.',
+		intro: 'Elegí tu tipo de vehículo, seleccioná un servicio, escribí la marca, modelo y consultanos. Los precios son de referencia.',
 		servicesLabel: 'Servicio',
 		vehicleLabel: 'Tu vehículo',
 		summaryTitle: 'Tu consulta',

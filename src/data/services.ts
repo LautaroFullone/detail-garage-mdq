@@ -29,8 +29,7 @@ export const services: Service[] = [
     name: 'PPF (Paint Protection Film)',
     tag: 'PPF',
     description:
-      'Film transparente que protege la pintura de piedras y rayones sin cambiar la estética. En todo el vehículo o solo en las zonas más expuestas.',
-    note: 'Depende de las zonas. Patentes de auto, desde $40.000.',
+      'Film transparente que protege la pintura de piedras y rayones sin cambiar la estética.',
     price: { auto: null, suv: null, moto: null, cuatri: null },
   },
   {
@@ -38,7 +37,7 @@ export const services: Service[] = [
     name: 'Tratamiento cerámico',
     tag: 'Cerámico',
     description:
-      'Sellado que realza el brillo y protege contra suciedad, rayos UV y micro rayones. Repele el agua y mantiene el vehículo limpio por más tiempo.',
+      'Sellado que realza el brillo y protege contra suciedad, rayos UV y micro rayones.',
     price: { auto: 250000, suv: 300000, moto: 120000, cuatri: 140000 },
   },
   {
@@ -46,7 +45,7 @@ export const services: Service[] = [
     name: 'Detallado completo',
     tag: 'Detallado',
     description:
-      'Lavado y encerado premium, exterior e interior, con atención en cada detalle. Para dejarlo como nuevo o prepararlo para una venta.',
+      'Lavado y encerado premium, exterior e interior, con atención en cada detalle.',
     price: { auto: 70000, suv: 85000, moto: 40000, cuatri: 45000 },
   },
   {
@@ -72,7 +71,6 @@ export const comboCeroKm = {
   id: 'cero-km',
   name: 'Combo 0 km (PPF + tratamiento cerámico)',
   title: 'Combo 0 km',
-  includes: 'PPF + tratamiento cerámico',
   price: { auto: null, suv: null, moto: null, cuatri: null } as Prices,
 };
 
