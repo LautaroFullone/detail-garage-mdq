@@ -1,0 +1,15 @@
+node_modules
+dist
+.astro
+.git
+.playwright-mcp
+.claude
+.impeccable
+.vscode
+.DS_Store
+brief
+npm-debug.log*
+.env
+.env.*
+Dockerfile
+.dockerignore
