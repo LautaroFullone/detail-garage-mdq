@@ -1,6 +1,7 @@
 import { getImage } from 'astro:assets';
 import heroDesktopSrc from '../assets/hero/hero-bmw-m240i-desktop.webp';
 import heroMobileSrc from '../assets/hero/hero-bmw-m240i-mobile.webp';
+import cierreNuevoSrc from '../assets/cierre/cierre-dodge-garage.webp';
 import { foto } from './fotos';
 
 // Imágenes de portada y cierre: Astro genera varios anchos en WebP al compilar.
@@ -21,4 +22,11 @@ export const cierre = {
 	img: await make(cierreFoto.src, [480, 768, 1080, 1440]),
 	width: cierreFoto.ancho,
 	height: cierreFoto.alto,
+};
+
+// Cierre nuevo: la misma foto retocada y ampliada a horizontal (3:2). Hay que compararlo con el actual.
+export const cierreNuevo = {
+	img: await make(cierreNuevoSrc, [768, 1080, 1536]),
+	width: cierreNuevoSrc.width,
+	height: cierreNuevoSrc.height,
 };

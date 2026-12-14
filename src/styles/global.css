@@ -1886,6 +1886,76 @@ address.foot-data { font-style: normal; display: grid; align-content: start; gap
 	}
 }
 
+/* --- Cierre: comparador entre la foto nueva (horizontal) y la actual (PROVISORIO) --- */
+.close[data-v='nuevo'] .close-media[data-ver='actual'],
+.close[data-v='actual'] .close-media[data-ver='nuevo'] {
+	display: none;
+}
+.close-ab {
+	position: absolute;
+	bottom: 0.75rem;
+	right: 0.75rem;
+	z-index: 3;
+	display: flex;
+	border: 1px solid var(--color-line);
+	background: var(--color-bg);
+}
+.close-ab button {
+	min-height: 2.75rem;
+	padding: 0 1rem;
+	background: transparent;
+	color: var(--color-fg);
+	border: 0;
+	font: inherit;
+	font-size: 0.8125rem;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-transform: uppercase;
+	cursor: pointer;
+}
+.close-ab button[aria-pressed='true'] {
+	background: var(--color-blue);
+}
+/* Foto nueva: ya viene retocada, sin filtro. Mobile: el auto está a la izquierda del encuadre. */
+.close-media[data-ver='nuevo'] img {
+	filter: none;
+	object-position: 4% 60%;
+}
+@media (min-width: 800px) {
+	/* Foto nueva: cubre toda la sección y se oscurece hacia la derecha, donde va el texto. */
+	.close-media[data-ver='nuevo'] {
+		width: 100%;
+		-webkit-mask-image:
+			linear-gradient(
+				to right,
+				#000 0%,
+				#000 42%,
+				rgb(0 0 0 / 0.86) 54%,
+				rgb(0 0 0 / 0.6) 66%,
+				rgb(0 0 0 / 0.38) 80%,
+				rgb(0 0 0 / 0.28) 100%
+			),
+			linear-gradient(to bottom, transparent 0%, #000 14%, #000 86%, transparent 100%);
+		mask-image:
+			linear-gradient(
+				to right,
+				#000 0%,
+				#000 42%,
+				rgb(0 0 0 / 0.86) 54%,
+				rgb(0 0 0 / 0.6) 66%,
+				rgb(0 0 0 / 0.38) 80%,
+				rgb(0 0 0 / 0.28) 100%
+			),
+			linear-gradient(to bottom, transparent 0%, #000 14%, #000 86%, transparent 100%);
+	}
+	.close-media[data-ver='nuevo'] img {
+		object-position: 50% 62%;
+	}
+	.close[data-v='nuevo'] .close-inner {
+		width: 42%;
+	}
+}
+
 /* Carga diferida de las secciones lejanas: el navegador no pinta lo que está fuera de pantalla. */
 #ubicacion,
 .foot {
